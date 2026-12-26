@@ -56,7 +56,7 @@ local V={manifest=manifest,vehicles=extra~=nil and data:FindFirstChild("P24")~=n
     Patch 'src/server/Main.server.lua' 'if not s or not root or not hum or hum.Health<=0 or s.complete then return end' 'if not s or not root or not hum or hum.Health<=0 or s.complete or (mission and progress.failed) then return end'
     Patch 'src/client/PortDiagnostics.client.lua' 'SF1 PATCH 0.0.11 | RENDERER ' 'SF1 PATCH 0.0.12 | RENDERER '
     Patch 'src/client/PortDiagnostics.client.lua' '[SF1 0.0.11] props and weapons update running' '[SF1 0.0.12] vehicle and targeting update running'
-} elseif (!$version.Contains('SF1 v0.0.12 / STARTING') -and !$version.Contains('SF1 v0.0.13 / STARTING') -and !$version.Contains('SF1 v0.0.14 / STARTING')) {
+} elseif (!$version.Contains('SF1 v0.0.12 / STARTING') -and !$version.Contains('SF1 v0.0.13 / STARTING') -and !$version.Contains('SF1 v0.0.14 / STARTING') -and !$version.Contains('SF1 v0.0.15 / STARTING')) {
     throw 'This update requires the v0.0.11 baseline. Earlier patches must be installed first.'
 }
 # Optional local disc-derived assets are not distributed by this public repo.
