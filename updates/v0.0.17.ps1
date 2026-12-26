@@ -131,7 +131,7 @@ Patch 'src/client/PortDiagnostics.client.lua' $old $new
   if ($pair.File -ne 'PauseMenu.client.lua' -and (Test-Path -LiteralPath $target)) { throw "Unexpected module: $target" }
   $files[$target]=[IO.File]::ReadAllText((Join-Path $moduleDir $pair.File))
  }
-} elseif (!$version.Contains('SF1 v0.0.17 / STARTING')) { throw 'v0.0.17 requires v0.0.16' }
+} elseif (!$version.Contains('SF1 v0.0.17 / STARTING') -and !$version.Contains('SF1 v0.0.18 / STARTING')) { throw 'v0.0.17 requires v0.0.16' }
 $asset=Get-ChildItem "$env:USERPROFILE\Downloads" -Filter 'SF1_Presentation_Media_v0.0.17*.zip' -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 $brief=Join-Path $Root 'src/shared/BriefingData.lua'
 if ($asset -and !(Test-Path -LiteralPath $brief)) {
