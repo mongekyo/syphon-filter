@@ -9,6 +9,7 @@ $files = @{}
 function Patch([string]$Path,[string]$Old,[string]$New) {
     $full = Join-Path $Root $Path
     if (!$files.ContainsKey($full)) { $files[$full] = [IO.File]::ReadAllText($full).Replace("`r`n","`n") }
+    $Old=$Old.Replace("`r`n","`n");$New=$New.Replace("`r`n","`n")
     $s = $files[$full]
     if (!$s.Contains($Old) -or $s.IndexOf($Old) -ne $s.LastIndexOf($Old)) { throw "Unexpected source in $Path; nothing written." }
     $files[$full] = $s.Replace($Old,$New)
@@ -55,7 +56,7 @@ local V={manifest=manifest,vehicles=extra~=nil and data:FindFirstChild("P24")~=n
     Patch 'src/server/Main.server.lua' 'if not s or not root or not hum or hum.Health<=0 or s.complete then return end' 'if not s or not root or not hum or hum.Health<=0 or s.complete or (mission and progress.failed) then return end'
     Patch 'src/client/PortDiagnostics.client.lua' 'SF1 PATCH 0.0.11 | RENDERER ' 'SF1 PATCH 0.0.12 | RENDERER '
     Patch 'src/client/PortDiagnostics.client.lua' '[SF1 0.0.11] props and weapons update running' '[SF1 0.0.12] vehicle and targeting update running'
-} elseif (!$version.Contains('SF1 v0.0.12 / STARTING')) {
+} elseif (!$version.Contains('SF1 v0.0.12 / STARTING') -and !$version.Contains('SF1 v0.0.13 / STARTING')) {
     throw 'This update requires the v0.0.11 baseline. Earlier patches must be installed first.'
 }
 # Optional local disc-derived assets are not distributed by this public repo.
@@ -84,7 +85,7 @@ foreach ($file in $files.Keys) {
     }
 }
 foreach ($file in $files.Keys) { [IO.File]::WriteAllText($file,$files[$file]) }
-Write-Host "SF1 v0.0.12 applied: $($files.Count) files." -ForegroundColor Green
+Write-Host "SF1 v0.0.12 compatibility/vehicle pass: $($files.Count) files." -ForegroundColor Green
 if ((Test-Path $vehiclePath) -and (Test-Path $pagePath)) { Write-Host 'Original vehicle assets installed.' -ForegroundColor Green }
 else { Write-Host 'Vehicle asset pack not found; orphan lightbars disabled. Re-run after installing the local pack.' -ForegroundColor Yellow }
 Write-Host 'Renderer 0.0.8 preserved. Return to Studio and Play.'
