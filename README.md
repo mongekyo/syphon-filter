@@ -1,9 +1,14 @@
 # Syphon Filter — Roblox port
 
-Development repository for a native Luau/Rojo recreation of the complete 20-mission campaign. Current local baseline: v0.0.11 (not yet imported into Git).
+Goal: a native Luau/Rojo port of all 20 missions. This public repository distributes first-party update scripts only. The existing local v0.0.11 Rojo source tree and disc-derived assets are not imported into GitHub.
 
-## Workflow
-Use Git for code updates and Rojo for local Studio synchronization. Keep original disc images, extracted proprietary assets, and backups local; this repository is public.
+## Updating
+Clone this repository outside the Rojo src tree. Pull updates and run `Update-SF1.ps1` with the Studio playtest stopped. The updater locates the existing Desktop/syphon filter/SF1_Rojo project automatically and backs up changed scripts. v0.0.12 requires v0.0.11 and optionally installs a separately supplied local vehicle asset archive from Downloads after SHA-256 verification.
 
 ## Status
-The Georgia Street renderer has been verified in Studio for the loaded area. Character rendering, animation, combat, props, and checkpoint systems are partial. Full mission scripting, audio, cinematics, menus, and campaign progression remain unfinished.
+- Renderer 0.0.8 verified for the loaded Georgia Street area; preserved by v0.0.12.
+- v0.0.12: original police car body/roof/wreck integration, collision proxy, orphan lightbar suppression, target-lock visibility checks and failed-mission input handling.
+- Runtime verification of v0.0.12 pending. Vehicle assets not included in this public repository.
+- Full original movement, AI, mission logic, audio, cinematics, menus and campaign progression still unfinished.
+
+Do not publish original disc images or extracted proprietary game assets without appropriate rights.
