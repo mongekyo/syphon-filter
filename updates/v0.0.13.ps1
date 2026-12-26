@@ -92,7 +92,7 @@ $old=@'
 m:SetAttribute("SF1Friendly",o.class==53);m:SetAttribute("SF1Weapon",bit32.band(o.attributes,255))
 '@
 $new=@'
-m:SetAttribute("SF1Friendly",o.class==53);m:SetAttribute("SF1Weapon",bit32.band(o.attributes,255));m:SetAttribute("SF1Model",string.gsub(o.primary,"%.HMD$",""))
+m:SetAttribute("SF1Friendly",o.class==53);m:SetAttribute("SF1Weapon",bit32.band(o.attributes,255));m:SetAttribute("SF1Model",(string.gsub(o.primary,"%.HMD$","")))
 '@
 Patch 'src/server/Main.server.lua' $old $new
 $old=@'
