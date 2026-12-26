@@ -4,11 +4,19 @@ $base=Join-Path ([Environment]::GetFolderPath('Desktop')) 'syphon filter'
 $root=Join-Path $base 'SF1_Rojo'
 if (!(Test-Path "$root\src\shared\SceneData.lua")) { $root=$base }
 if (!(Test-Path "$root\default.project.json") -or !(Test-Path "$root\src\shared\SceneData.lua")) { throw "Existing SF1 Rojo project not found: $root" }
-& (Join-Path $PSScriptRoot 'updates\v0.0.12.ps1') -Root $root
-& (Join-Path $PSScriptRoot 'updates\v0.0.13.ps1') -Root $root
-& (Join-Path $PSScriptRoot 'updates\v0.0.14.ps1') -Root $root
-& (Join-Path $PSScriptRoot 'updates\v0.0.15.ps1') -Root $root
-& (Join-Path $PSScriptRoot 'updates\v0.0.16.ps1') -Root $root
+$installed=[IO.File]::ReadAllText((Join-Path $root 'src/client/Main.client.lua'))
+if ($installed -notmatch 'SF1 v0\.0\.(\d+) / STARTING') { throw 'Unrecognized SF1 baseline.' }
+$build=[int]$Matches[1]
+if ($build -lt 11 -or $build -gt 17) { throw "Unsupported baseline: $build" }
+# Older installers retain their original checks. Skip them on newer builds.
+if ($build -le 16) {
+ & (Join-Path $PSScriptRoot 'updates\v0.0.12.ps1') -Root $root
+ & (Join-Path $PSScriptRoot 'updates\v0.0.13.ps1') -Root $root
+ & (Join-Path $PSScriptRoot 'updates\v0.0.14.ps1') -Root $root
+ & (Join-Path $PSScriptRoot 'updates\v0.0.15.ps1') -Root $root
+ & (Join-Path $PSScriptRoot 'updates\v0.0.16.ps1') -Root $root
+}
+& (Join-Path $PSScriptRoot 'updates\v0.0.17.ps1') -Root $root
 if ($Mission -gt 0) {
  if ($Mission -gt 1) {
   $map=Join-Path $root ('src\shared\Campaign\M{0:D2}\Scene.lua' -f $Mission)
