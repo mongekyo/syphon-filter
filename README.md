@@ -3,7 +3,7 @@
 Goal: native Luau/Rojo port of all 20 missions. This public repository distributes source update scripts. Original disc images and extracted asset banks remain local; the complete source tree has not been imported here.
 
 ## Updating
-Clone this repository outside the Rojo src tree, pull and run `Update-SF1.ps1` while the Studio playtest is stopped. The updater automatically locates the existing Desktop/syphon filter/SF1_Rojo project. It requires the local v0.0.11 baseline and applies v0.0.12 through v0.0.15 sequentially. Replaced scripts are backed up.
+Clone this repository outside the Rojo src tree, pull and run `Update-SF1.ps1` while the Studio playtest is stopped. The updater automatically locates the existing Desktop/syphon filter/SF1_Rojo project. It requires the local v0.0.11 baseline and applies v0.0.12 through v0.0.16 sequentially. Replaced scripts are backed up.
 
 Optional `-Mission 1` through `-Mission 20` selects a mission for the next playtest. No selection argument preserves the current mission. For missions 2–20, the existing local Campaign data or previously supplied SF1_Campaign_Maps_v0.0.5.zip in Downloads is required. The updater verifies the archive checksum before copying missing data. This is development map selection, not automatic retail campaign progression.
 
@@ -28,6 +28,13 @@ Optional `-Mission 1` through `-Mission 20` selects a mission for the next playt
 - Restart Mission and Restart At Last Checkpoint use the existing server reset/restore paths. Inventory view reflects server-owned items and ammo; map is a current-floor room-bounds preview, not the original pause map.
 - Original briefing assets, quit, in-game mission transitions, sound, brightness, controller settings and cheats are not implemented by this patch. The environment renderer is unchanged.
 - Eight mocked clock assertions and existing standalone inventory tests passed. Existing unchanged anchors checked against the local v0.0.11 source; later anchors checked by inspection of committed updater scripts. Full cumulative installer execution and Studio runtime verification remain outstanding.
+
+## v0.0.16 — retail ACD pause presentation
+- Replaces generic menu styling with the original 384x240 coordinate system, ACD frame/grid, retail colors, local bitmap font, twelve-tick opening animation, and right-hand six-section selector.
+- Uses source-derived map projection formulas and original reconnaissance and weapon TIM artwork when the optional local artwork archive is installed. Without it, room-bounds maps and existing HUD icons remain available. No proprietary image data is committed here.
+- Preserves pause and restart actions, adds gamepad navigation, and implements a local brightness adjustment (Roblox color correction, not the PS1 display pipeline).
+- Original briefing text, original menu audio, exact detail-page behavior, and remaining settings are still incomplete.
+- Artwork extraction structurally checked against the supplied disc: 154 distinct TIM blocks, 270 references, 20 map references. New Luau modules and Windows installer require runtime testing.
 
 ## Still unfinished
 Original movement, climbing, targeting, mission-specific AI, remaining overlays, full weapon behaviors, level-specific character/prop assets, soundtrack, speech, cutscenes, menus, save slots and campaign transitions. No claim of full campaign completion.
