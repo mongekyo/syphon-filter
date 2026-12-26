@@ -3,7 +3,7 @@
 Goal: native Luau/Rojo port of all 20 missions. This public repository distributes source update scripts. Original disc images and extracted asset banks remain local; the complete source tree has not been imported here.
 
 ## Updating
-Clone this repository outside the Rojo src tree, pull and run `Update-SF1.ps1` while the Studio playtest is stopped. The updater automatically locates the existing Desktop/syphon filter/SF1_Rojo project. It requires the local v0.0.11 baseline and applies v0.0.12 through v0.0.16 sequentially. Replaced scripts are backed up.
+Clone this repository outside the Rojo src tree, pull and run `Update-SF1.ps1` while the Studio playtest is stopped. The updater automatically locates the existing Desktop/syphon filter/SF1_Rojo project. It requires the local v0.0.11 baseline and applies v0.0.12 through v0.0.17 sequentially. Replaced scripts are backed up.
 
 Optional `-Mission 1` through `-Mission 20` selects a mission for the next playtest. No selection argument preserves the current mission. For missions 2–20, the existing local Campaign data or previously supplied SF1_Campaign_Maps_v0.0.5.zip in Downloads is required. The updater verifies the archive checksum before copying missing data. This is development map selection, not automatic retail campaign progression.
 
@@ -35,6 +35,14 @@ Optional `-Mission 1` through `-Mission 20` selects a mission for the next playt
 - Preserves pause and restart actions, adds gamepad navigation, and implements a local brightness adjustment (Roblox color correction, not the PS1 display pipeline).
 - Original briefing text, original menu audio, exact detail-page behavior, and remaining settings are still incomplete.
 - Artwork extraction structurally checked against the supplied disc: 154 distinct TIM blocks, 270 references, 20 map references. New Luau modules and Windows installer require runtime testing.
+
+## v0.0.17 — cross-system fidelity
+- Corrects weapon stance classification using combat.cpp, selects the five original standing/kneeling roll clips with their actual 20 Hz durations and mean planar displacement, adds stationary turn clips and rifle locomotion/kneeling selection. Roblox collision and frame-level movement remain approximations.
+- Ports the full 20-entry campaign catalog, original opening/ending/scripted movie filenames and five original inventory-carry groups into a side-effect-free Campaign module. It models staging/advancing completion and unlocked selection; actual server scene transitions, save-slot persistence, and original overlay completion callbacks are not yet wired.
+- Reads original mission briefing text for all 20 missions from an optional local media pack; adds briefing scrolling and time-based 12-tick ACD reveal.
+- Decodes retail BEEPSX sounds 2, 1, 0 and 4 via the upstream SPU/VAB decoder. Audio routing, sound option controls, voice preview and cue retriggering are implemented, but no Roblox audio is uploaded or assigned automatically. Authorized audio IDs in a local `src/shared/MediaIds.lua` module are required; keys: navigate, confirm, cancel, voice_preview. Music/voice sliders do not control a mission audio engine yet.
+- The optional local pack contains all 20 briefing records, four WAV cues, four title TIM sprites, and an index of 42 media-related disc files. The updater installs briefing data only. The title sprites are not yet a functioning title screen and no movie playback is implemented.
+- Validated original VAB decode success, briefing record extraction, clip lengths and root-displacement averages, and unchanged source anchors against the v0.0.11 local baseline. PowerShell and Roblox Studio runtime not tested for this release.
 
 ## Still unfinished
 Original movement, climbing, targeting, mission-specific AI, remaining overlays, full weapon behaviors, level-specific character/prop assets, soundtrack, speech, cutscenes, menus, save slots and campaign transitions. No claim of full campaign completion.
