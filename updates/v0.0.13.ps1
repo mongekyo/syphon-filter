@@ -3,7 +3,7 @@ $ErrorActionPreference='Stop'
 $Root=(Resolve-Path -LiteralPath $Root).Path
 $main="$Root\src\client\Main.client.lua"
 $version=[IO.File]::ReadAllText($main)
-if ($version.Contains('SF1 v0.0.13 / STARTING') -or $version.Contains('SF1 v0.0.14 / STARTING')) { Write-Host 'v0.0.13 already installed';return }
+if ($version.Contains('SF1 v0.0.13 / STARTING') -or $version.Contains('SF1 v0.0.14 / STARTING') -or $version.Contains('SF1 v0.0.15 / STARTING')) { Write-Host 'v0.0.13 already installed';return }
 if (!$version.Contains('SF1 v0.0.12 / STARTING')) { throw 'v0.0.13 requires v0.0.12' }
 $files=@{}
 function Patch([string]$Path,[string]$Old,[string]$New) {
