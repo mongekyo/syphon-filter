@@ -27,7 +27,7 @@ while gui.Parent do
  local custom=player.Character and player.Character:GetAttribute("SF1CustomVisual")
  local elapsed=os.clock()-start
  local retail=map and map:GetAttribute("RetailPreview")
- local ready=map and hud and (not retail or (render and custom))
+ local ready=map and hud and player:GetAttribute("SF1ClientReady")==true and (not retail or (render and custom))
  gui.Enabled=not ready and elapsed>=10
  if gui.Enabled then
   local message="SF1 STARTUP 0.0.18 | "..math.floor(elapsed).."s\n"
