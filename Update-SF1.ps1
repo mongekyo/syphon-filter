@@ -28,7 +28,9 @@ if ($Mission -gt 0) {
   if (!(Test-Path $map)) { throw "Selected mission data not found: $Mission" }
  }
  $selection=Join-Path $root 'src\shared\MissionSelection.lua'
- Copy-Item -LiteralPath $selection -Destination ($selection+'.bak') -Force
+ $selectionBackup=Join-Path $root ('_sf1_backup\mission_'+(Get-Date -Format yyyyMMdd-HHmmss))
+ New-Item -ItemType Directory -Force -Path $selectionBackup | Out-Null
+ Copy-Item -LiteralPath $selection -Destination (Join-Path $selectionBackup 'MissionSelection.lua') -Force
  [IO.File]::WriteAllText($selection,("return "+$Mission))
  Write-Host "Selected mission $Mission for the next playtest." -ForegroundColor Cyan
 }
