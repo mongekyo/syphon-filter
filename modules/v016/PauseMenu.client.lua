@@ -86,7 +86,7 @@ local function roomPreview()
 end
 local function drawMap()
  if noRecon[source.index] then A.text(left,"No Reconnaissance",56,96,157,A.warning,true);return end
- local image=Art.show(left,source.index,"MAP"..mapPage..".TIM",52,25,166,180)
+ local image=Art.show(left,source.index,"MAP"..mapPage..".TIM",76,28,118,174)
  if image then
   local page,x,y=projection()
   if page==mapPage then
