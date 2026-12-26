@@ -218,7 +218,7 @@ p:GetAttributeChangedSignal("SF1Paused"):Connect(change)
 local function input(_,state,obj)
  if state~=Enum.UserInputState.Begin then return gui.Enabled and Enum.ContextActionResult.Sink or Enum.ContextActionResult.Pass end
  local k=obj.KeyCode
- if k==Enum.KeyCode.P or k==Enum.KeyCode.ButtonStart then remote:FireServer("pause",not gui.Enabled);return Enum.ContextActionResult.Sink end
+ if k==Enum.KeyCode.P or k==Enum.KeyCode.ButtonStart then if gui.Enabled then Media.play("cancel") end;remote:FireServer("pause",not gui.Enabled);return Enum.ContextActionResult.Sink end
  if not gui.Enabled then return Enum.ContextActionResult.Pass end
  if not ready or os.clock()<inputAt then return Enum.ContextActionResult.Sink end
  local before=stateKey();local oldBrightness=brightness
