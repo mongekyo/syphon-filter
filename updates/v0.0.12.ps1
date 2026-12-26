@@ -70,7 +70,7 @@ if ($asset -and (!(Test-Path $vehiclePath) -or !(Test-Path $pagePath))) {
         foreach ($relative in @('src/shared/PropData/VehicleData.lua','src/shared/PropData/P24.lua')) {
             $e=$z.GetEntry($relative)
             if (!$e) { throw "Missing $relative in asset archive" }
-            $reader=New-Object IO.StreamReader($e.Open())
+            $reader=[IO.StreamReader]::new($e.Open())
             try { $files[(Join-Path $Root $relative)]=$reader.ReadToEnd() } finally { $reader.Dispose() }
         }
     } finally { $z.Dispose() }
@@ -78,7 +78,7 @@ if ($asset -and (!(Test-Path $vehiclePath) -or !(Test-Path $pagePath))) {
 $backup=Join-Path $Root ('_sf1_backup\v012_'+(Get-Date -Format yyyyMMdd-HHmmss))
 foreach ($file in $files.Keys) {
     if (Test-Path -LiteralPath $file) {
-        $old=Join-Path $backup $file.Substring($Root.Length+1)
+        $old=Join-Path $backup ($file.Substring($Root.Length+1))
         New-Item -ItemType Directory -Force -Path (Split-Path $old) | Out-Null
         Copy-Item -LiteralPath $file -Destination $old
     }
