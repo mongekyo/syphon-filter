@@ -8,6 +8,7 @@ if (!(Test-Path "$root\default.project.json") -or !(Test-Path "$root\src\shared\
 & (Join-Path $PSScriptRoot 'updates\v0.0.13.ps1') -Root $root
 & (Join-Path $PSScriptRoot 'updates\v0.0.14.ps1') -Root $root
 & (Join-Path $PSScriptRoot 'updates\v0.0.15.ps1') -Root $root
+& (Join-Path $PSScriptRoot 'updates\v0.0.16.ps1') -Root $root
 if ($Mission -gt 0) {
  if ($Mission -gt 1) {
   $map=Join-Path $root ('src\shared\Campaign\M{0:D2}\Scene.lua' -f $Mission)
