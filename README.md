@@ -3,7 +3,7 @@
 Goal: native Luau/Rojo port of all 20 missions. This public repository distributes source update scripts. Original disc images and extracted asset banks remain local; the complete source tree has not been imported here.
 
 ## Updating
-Clone this repository outside the Rojo src tree, pull and run `Update-SF1.ps1` while the Studio playtest is stopped. The updater automatically locates the existing Desktop/syphon filter/SF1_Rojo project. It requires the local v0.0.11 baseline and applies v0.0.12 through v0.0.18 sequentially. Replaced scripts are backed up.
+Clone this repository outside the Rojo src tree, pull and run `Update-SF1.ps1` while the Studio playtest is stopped. The updater automatically locates the existing Desktop/syphon filter/SF1_Rojo project. It requires the local v0.0.11 baseline and applies v0.0.12 through v0.0.16 sequentially, or restores v0.0.16 from backups if v0.0.17–18 are installed. Replaced scripts are backed up.
 
 Optional `-Mission 1` through `-Mission 20` selects a mission for the next playtest. No selection argument preserves the current mission. For missions 2–20, the existing local Campaign data or previously supplied SF1_Campaign_Maps_v0.0.5.zip in Downloads is required. The updater verifies the archive checksum before copying missing data. This is development map selection, not automatic retail campaign progression.
 
@@ -50,6 +50,9 @@ Optional `-Mission 1` through `-Mission 20` selects a mission for the next playt
 - Independent startup health UI appears after ten seconds if the gameplay frame, renderer or original actor has not initialized, and reports captured client errors. Normal successful startup hides it.
 - No changes to the mesh generation, campaign objectives or gameplay constants. Existing assets are retained.
 - Trigger: a screenshot showed the fallback avatar and flat geometry with no HUD. Exact runtime error was not supplied; replication timing is a plausible defect found by source inspection, not a confirmed diagnosis. Studio and Windows runtime validation remain outstanding.
+
+## Recovery notice — v0.0.17 and v0.0.18 withdrawn
+The user reported a missing HUD, actor and renderer, followed by the generic Roblox module-load error. The exact failing module remains unidentified. The default updater now restores the previously working v0.0.16 source using validated local backup paths, quarantines replaced code, and retains all asset data. The v0.0.17 animation/media changes are deferred rather than reapplied. An independent recovery monitor reports the first specific client errors if startup still fails. PowerShell and Studio execution have not been tested here. Historical entries above describe withdrawn builds, not current installed functionality.
 
 ## Still unfinished
 Original movement, climbing, targeting, mission-specific AI, remaining overlays, full weapon behaviors, level-specific character/prop assets, soundtrack, speech, cutscenes, menus, save slots and campaign transitions. No claim of full campaign completion.
