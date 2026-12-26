@@ -9,20 +9,24 @@ $files=@{}
 function Patch([string]$Path,[string]$Old,[string]$New) {
  $full=Join-Path $Root $Path
  if (!$files.ContainsKey($full)) { $files[$full]=[IO.File]::ReadAllText($full).Replace("`r`n","`n") }
+ $Old=$Old.Replace("`r`n","`n");$New=$New.Replace("`r`n","`n")
  $s=$files[$full]
  if (!$s.Contains($Old) -or $s.IndexOf($Old) -ne $s.LastIndexOf($Old)) { throw "Source mismatch: $Path. No v0.0.13 files written." }
  $files[$full]=$s.Replace($Old,$New)
 }
-Patch 'src/server/Main.server.lua' @'
+$old=@'
 local mission=firstMission and Georgia.new(Scene,Codec,map,World) or nil
-'@ @'
+'@
+$new=@'
 local secondMission=retail and Source.index==2
 local Subway2=require(script.Parent.Subway2)
 local mission=firstMission and Georgia.new(Scene,Codec,map,World) or secondMission and Subway2.new(Scene,Codec,map,World) or nil
 '@
-Patch 'src/server/Main.server.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
     if mission then mission:killed(id) end
-'@ @'
+'@
+$new=@'
     if mission then mission:killed(id) end
     local o=records[id]
     if firstMission and id~=175 and o and o.class==1 and o.ai==1 then
@@ -30,20 +34,26 @@ Patch 'src/server/Main.server.lua' @'
         progress.reinforcements[id]=os.clock()+1.5
     end
 '@
-Patch 'src/server/Main.server.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
 local function objectiveText() return mission and mission:text() or "Exploration" end
-'@ @'
+'@
+$new=@'
 local function objectiveText() return mission and mission:text() or (Source.title.."\nCombat exploration: original overlay not yet ported") end
 '@
-Patch 'src/server/Main.server.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
         if progress.bankNext>0 and os.clock()>=progress.bankNext then
-'@ @'
+'@
+$new=@'
         if firstMission and progress.bankNext>0 and os.clock()>=progress.bankNext then
 '@
-Patch 'src/server/Main.server.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
     local rooms=map:FindFirstChild("Rooms")
     for _,o in ipairs(Scene.objects) do if ((o.class==1 and o.primary=="TERRO.HMD") or (firstMission and o.class==53 and o.primary=="CHEMO.HMD")) and not dead[o.index] and (not firstMission or o.index~=175 or progress.bankActive) then
-'@ @'
+'@
+$new=@'
     local rooms=map:FindFirstChild("Rooms")
     -- 30-update delay, 7-update spacing, 6 active hostiles, 1200-unit hidden distance.
     if firstMission and progress.reinforcements and os.clock()>=(progress.nextReinforcement or 0) then
@@ -70,82 +80,110 @@ Patch 'src/server/Main.server.lua' @'
     end
     for _,o in ipairs(Scene.objects) do if (o.class==1 or o.class==53) and string.sub(o.primary,-4)==".HMD" and not dead[o.index] and (not firstMission or o.index~=175 or progress.bankActive) and (not secondMission or o.index~=209 or progress.passageOpen) then
 '@
-Patch 'src/server/Main.server.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
 (o.index==174 and 250 or bit32.band(o.attributes,0x4000)~=0 and 100 or 0)
-'@ @'
+'@
+$new=@'
 (firstMission and o.index==174 and 250 or bit32.band(o.attributes,0x4000)~=0 and 100 or 0)
 '@
-Patch 'src/server/Main.server.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
 m:SetAttribute("SF1Friendly",o.class==53);m:SetAttribute("SF1Weapon",bit32.band(o.attributes,255))
-'@ @'
+'@
+$new=@'
 m:SetAttribute("SF1Friendly",o.class==53);m:SetAttribute("SF1Weapon",bit32.band(o.attributes,255));m:SetAttribute("SF1Model",string.gsub(o.primary,"%.HMD$",""))
 '@
-Patch 'src/server/Main.server.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
 if mission and o.index==173 and not progress.bankActive
-'@ @'
+'@
+$new=@'
 if firstMission and o.index==173 and not progress.bankActive
 '@
-Patch 'src/server/Main.server.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
 if mission and o.index==173 and progress.bankActive
-'@ @'
+'@
+$new=@'
 if firstMission and o.index==173 and progress.bankActive
 '@
-Patch 'src/server/Main.server.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
 (o.index==173 and 3 or 1.908)
-'@ @'
+'@
+$new=@'
 (firstMission and o.index==173 and 3 or 1.908)
 '@
-Patch 'src/server/Main.server.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
 if firstMission then p:SetAttribute("SF1Objectives",objectiveText()) end
-'@ @'
+'@
+$new=@'
 if retail then p:SetAttribute("SF1Objectives",objectiveText()) end
 '@
-Patch 'src/server/Main.server.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
 firstMission and progress.failed and "FAILED"
-'@ @'
+'@
+$new=@'
 mission and progress.failed and "FAILED"
 '@
-Patch 'src/server/Main.server.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
 if retail and Source.index==1 then npcAccumulator
-'@ @'
+'@
+$new=@'
 if retail then npcAccumulator
 '@
-Patch 'src/server/Main.server.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
 if firstMission and not progress.failed then combatTick(now) end
-'@ @'
+'@
+$new=@'
 if retail and not (mission and progress.failed) then combatTick(now) end
 '@
-Patch 'src/server/Main.server.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
                 if firstMission then
                     s.danger=math.max(s.npcDanger or 0,s.danger-192/4096)
                     if progress.failed then hum.Health=0 elseif #Players:GetPlayers()==1 then capture(p,s,root,hum) end
-'@ @'
+'@
+$new=@'
                 if retail then
                     s.danger=math.max(s.npcDanger or 0,s.danger-192/4096)
                     if mission and progress.failed then hum.Health=0 elseif mission and #Players:GetPlayers()==1 then capture(p,s,root,hum) end
 '@
-Patch 'src/server/Georgia.lua' @'
+Patch 'src/server/Main.server.lua' $old $new
+$old=@'
 if self.progress.bankNext>0 then self.progress.bankNext=os.clock()+1.5 end
-'@ @'
+'@
+$new=@'
 if self.progress.bankNext>0 then self.progress.bankNext=os.clock()+1.5 end
  if self.progress.reinforcements then for id in pairs(self.progress.reinforcements) do self.progress.reinforcements[id]=os.clock()+1.5 end end
  self.progress.nextReinforcement=0
 '@
-Patch 'src/client/Actors.client.lua' @'
+Patch 'src/server/Georgia.lua' $old $new
+$old=@'
 if source.index==1 and myChar and myRoot then
-'@ @'
+'@
+$new=@'
 if myChar and myRoot then
 '@
-Patch 'src/client/Actors.client.lua' @'
+Patch 'src/client/Actors.client.lua' $old $new
+$old=@'
     -- Georgia Street actor textures are level-specific. Other missions retain an avatar until their actor banks are integrated.
     if source.index==1 then
-'@ @'
+'@
+$new=@'
     -- Existing Georgia Street HMD bank is reused only for matching model names.
     do
 '@
-Patch 'src/client/Actors.client.lua' @'
+Patch 'src/client/Actors.client.lua' $old $new
+$old=@'
 for _,m in ipairs(enemies:GetChildren()) do if rootOf(m) then local d=(rootOf(m).Position-pos).Magnitude;if d<24 then candidates[#candidates+1]={proxy=m,name=m:GetAttribute("SF1Friendly") and "CHEMO" or "TERRO",d=d} end end end
-'@ @'
+'@
+$new=@'
 for _,m in ipairs(enemies:GetChildren()) do
             local name=m:GetAttribute("SF1Model") or (source.index==1 and (m:GetAttribute("SF1Friendly") and "CHEMO" or "TERRO"))
             if rootOf(m) and (name=="TERRO" or name=="CHEMO") then
@@ -153,26 +191,35 @@ for _,m in ipairs(enemies:GetChildren()) do
             end
         end
 '@
-Patch 'src/client/Main.client.lua' @'
+Patch 'src/client/Actors.client.lua' $old $new
+$old=@'
 SF1 v0.0.12 / STARTING
-'@ @'
+'@
+$new=@'
 SF1 v0.0.13 / STARTING
 '@
-Patch 'src/client/Main.client.lua' @'
+Patch 'src/client/Main.client.lua' $old $new
+$old=@'
 SF1 v0.0.12 / RENDERER 
-'@ @'
+'@
+$new=@'
 SF1 v0.0.13 / RENDERER 
 '@
-Patch 'src/client/PortDiagnostics.client.lua' @'
+Patch 'src/client/Main.client.lua' $old $new
+$old=@'
 SF1 PATCH 0.0.12 | RENDERER 
-'@ @'
+'@
+$new=@'
 SF1 PATCH 0.0.13 | RENDERER 
 '@
-Patch 'src/client/PortDiagnostics.client.lua' @'
+Patch 'src/client/PortDiagnostics.client.lua' $old $new
+$old=@'
 [SF1 0.0.12] vehicle and targeting update running
-'@ @'
+'@
+$new=@'
 [SF1 0.0.13] shared campaign combat update running
 '@
+Patch 'src/client/PortDiagnostics.client.lua' $old $new
 
 $subway=Join-Path $Root 'src/server/Subway2.lua'
 if (Test-Path -LiteralPath $subway) { throw 'Subway2.lua already exists; refusing to overwrite unknown work.' }
