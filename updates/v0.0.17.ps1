@@ -29,6 +29,17 @@ C.MotionSpeed.turn_left=0;C.MotionSpeed.turn_right=0
 '@
 Patch 'src/shared/Config.lua' $old $new
 $old=@'
+function C.rollSpeed(crouched,id) return crouched and ((id==1 or id==14) and 3.2 or 2.954545) or 3.67 end
+'@
+$new=@'
+-- Mean forward PCHAN displacement at 20 Hz; collision is still native Roblox.
+function C.rollSpeed(crouched,id)
+ local stance=C.stance(id)
+ return crouched and (stance==2 and 3.5304347826 or stance==1 and 3.2 or 2.9545454545) or (stance==2 and 2.816 or 3.67)
+end
+'@
+Patch 'src/shared/Config.lua' $old $new
+$old=@'
 local Pose=require(shared.ActorPose);local Codec=require(shared.SceneCodec);local data=shared.ActorData
 '@
 $new=@'
